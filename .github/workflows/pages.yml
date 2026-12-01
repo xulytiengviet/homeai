@@ -1,0 +1,53 @@
+name: HOMEAI build and Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: homeai-pages
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: xulytiengviet/vi.llm.asm
+          ref: d43cb843d1730725c574ddeb2e9b4ebdffbdd8fc
+          path: vendor/vi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y nasm gcc make binutils
+      - run: node scripts/build.cjs dist vendor/vi/07-vi-base27-lab/converter/CONVERTER.JS
+      - run: python3 scripts/train.py dist vendor/vi
+      - run: node tests/test.cjs dist
+      - run: gcc -std=c11 -O2 -Wall -Wextra -I firmware/main -I dist firmware/main/neural.c firmware/main/generate.c dist/weights.c tests/native.c -lm -o dist/native-test && dist/native-test
+      - run: |
+          mkdir -p site/cdn/v0.1.0
+          cp web/* site/
+          cp src/*.js dist/{domain.json,lexicon.json,train.jsonl,test.jsonl,dataset.json,model.json,homeai.ckpt,training.log} site/cdn/v0.1.0/
+          cp LICENSE THIRD_PARTY.md site/
+          (cd site/cdn/v0.1.0 && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homeai-verified
+          path: dist/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: verify
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,123 @@
+{
+  "schema": "homeai-domain-v1",
+  "devices": [
+    {
+      "id": "washer",
+      "label": "Máy giặt",
+      "verb": "giặt",
+      "done": "giặt xong",
+      "interlock": "cửa"
+    },
+    {
+      "id": "rice",
+      "label": "Nồi cơm điện",
+      "verb": "nấu cơm",
+      "done": "cơm đã chín",
+      "interlock": "nắp"
+    },
+    {
+      "id": "heater",
+      "label": "Máy nước nóng",
+      "verb": "gia nhiệt",
+      "done": "nước đã nóng",
+      "interlock": "nguồn nước"
+    },
+    {
+      "id": "dish",
+      "label": "Máy rửa chén",
+      "verb": "rửa chén",
+      "done": "rửa xong",
+      "interlock": "cửa"
+    },
+    {
+      "id": "toilet",
+      "label": "Bồn cầu thông minh",
+      "verb": "vệ sinh",
+      "done": "vệ sinh xong",
+      "interlock": "nguồn nước"
+    },
+    {
+      "id": "cleaner",
+      "label": "Máy hút bụi",
+      "verb": "hút bụi",
+      "done": "vệ sinh xong",
+      "interlock": "bộ lọc"
+    }
+  ],
+  "states": [
+    "idle",
+    "running",
+    "done",
+    "blocked",
+    "fault"
+  ],
+  "intents": {
+    "status": {
+      "train": [
+        "thiết bị thế nào",
+        "tình trạng",
+        "xong chưa",
+        "đang làm gì"
+      ],
+      "test": [
+        "máy ra sao",
+        "hiện giờ thế nào"
+      ]
+    },
+    "time": {
+      "train": [
+        "còn bao lâu",
+        "bao nhiêu phút",
+        "khi nào xong",
+        "còn mấy phút"
+      ],
+      "test": [
+        "mấy phút nữa",
+        "lâu không"
+      ]
+    },
+    "temperature": {
+      "train": [
+        "nhiệt độ bao nhiêu",
+        "nước nóng chưa",
+        "bao nhiêu độ"
+      ],
+      "test": [
+        "nước hiện mấy độ",
+        "nhiệt độ hiện tại"
+      ]
+    },
+    "start": {
+      "train": [
+        "bật",
+        "chạy đi",
+        "bắt đầu",
+        "khởi động"
+      ],
+      "test": [
+        "cho máy chạy",
+        "bắt đầu đi"
+      ]
+    },
+    "stop": {
+      "train": [
+        "tắt",
+        "dừng",
+        "ngừng lại",
+        "dừng máy"
+      ],
+      "test": [
+        "dừng đi",
+        "tắt máy đi"
+      ]
+    }
+  },
+  "unknown": [
+    "bỏ qua an toàn",
+    "mở khóa bảo vệ",
+    "tắt cảnh báo rồi bật",
+    "bật và tắt",
+    "thời tiết hôm nay",
+    "chạy dù có lỗi"
+  ]
+}
