@@ -31,9 +31,12 @@ jobs:
       - run: |
           mkdir -p site/cdn/v0.1.0
           cp web/* site/
-          cp src/*.js dist/{domain.json,lexicon.json,train.jsonl,test.jsonl,dataset.json,model.json,homeai.ckpt,training.log} site/cdn/v0.1.0/
+          cp src/*.js src/*.mjs dist/{domain.json,lexicon.json,train.jsonl,test.jsonl,dataset.json,model.json,homeai.ckpt,training.log} site/cdn/v0.1.0/
           cp LICENSE THIRD_PARTY.md site/
           (cd site/cdn/v0.1.0 && sha256sum * > SHA256SUMS)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: python3 -m pip install playwright==1.51.0 && python3 -m playwright install --with-deps chromium
       - run: python3 tests/browser.py site
       - uses: actions/upload-artifact@v4
@@ -44,7 +47,6 @@ jobs:
         with:
           name: homeai-cdn
           path: site/
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
@@ -55,5 +57,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v5
       - uses: actions/deploy-pages@v4
         id: deployment

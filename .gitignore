@@ -4,3 +4,4 @@ firmware/build/
 firmware/sdkconfig
 firmware/main/model.h
 firmware/main/weights.c
+firmware/main/fixtures.h

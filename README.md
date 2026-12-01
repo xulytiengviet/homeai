@@ -32,3 +32,11 @@ Load homeai.js and neural.js first. For neural use HomeNeural.fromCheckpoint(arr
 `cp dist/{model.h,weights.c,fixtures.h} firmware/main/`; `cd firmware; idf.py set-target esp32s3; idf.py build`. App serial demo uses fixed safe candidates, no GPIO, no networking, no PSRAM allocation; sdkconfig defaults disable PSRAM. Host C runtime test compares exact output with JS on six device fixtures; it does not certify MCU build/flash, latency, heap or electrical safety. Hardware tests mandatory before production.
 ## Roadmap
 Independent VN-SLU/SmartNLU licensing and held-out real speech; learned NLU with abstention; expanded audited phrase tables; 85K/150K/310K only if needed; INT8 and ternary QAT, measured SRAM/flash/latency; native G2P/KWS; signed firmware and independent safety validation. No claim Stable.
+
+## ESM
+```js
+import {load} from 'https://xulytiengviet.github.io/homeai/cdn/v0.1.0/homeai.mjs';
+const {api,model}=await load(undefined,{neural:true});
+console.log(await api.generate('Còn bao lâu','washer',{state:'running',interlock:true,age_ms:0,minutes:15},model));
+```
+The CDN artifact is also uploaded to Actions (`homeai-cdn`); if Pages is not enabled, download it and serve the extracted site with `python -m http.server 8080`. Enable Settings → Pages → Source: GitHub Actions for public deployment. Verify and deploy jobs are distinct. No secret token stored.
