@@ -14,5 +14,6 @@ assert b[64:91]==b" abcdefghijklmnopqrstuvwxyz" and all(math.isfinite(x[0]) for 
 def arr(name,fn):
  return "static const float "+name+"[T][HD/2]={"+",".join("{"+",".join(float(fn(t/theta**(2*i/(D//H)))).hex()+"f" for i in range(D//H//2))+"}" for t in range(T))+"};\n"
 (out/"model.h").write_text(f"#define V {V}\n#define D {D}\n#define L {L}\n#define H {H}\n#define HD (D/H)\n#define F {F}\n#define T {T}\n#define P {P}\n#define STEPS {step}\n#define EPS {eps.hex()}f\n"+arr("RC",math.cos)+arr("RS",math.sin))
-(out/"weights.c").write_text("#include <stdint.h>\n_Alignas(16) const unsigned char home_checkpoint[90048]={\n"+",\n".join(",".join(str(x) for x in b[i:i+32]) for i in range(0,len(b),32))+"};\n")
+weights=[x[0] for x in struct.iter_unpack("<f",b[576:])]
+(out/"weights.c").write_text("#include <stdint.h>\n_Alignas(16) const unsigned char home_header[576]={"+",".join(map(str,b[:576]))+"};\n_Alignas(16) const float home_weights[22368]={\n"+",\n".join(",".join(x.hex()+"f" for x in weights[i:i+16]) for i in range(0,len(weights),16))+"};\n")
 (out/"model.json").write_text(json.dumps({"params":P,"steps":step,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"validation_loss":loss,"scope":"synthetic smoke; no independent semantic accuracy"},indent=2))
